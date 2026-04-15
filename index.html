@@ -703,26 +703,33 @@
 
 
 
-<script>
-function iniciarMusica() {
-  const audio = document.getElementById("bg-music");
-  audio.play().catch(() => {});
-}
+<audio id="bg-music" loop playsinline preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
 
-document.addEventListener("click", iniciarMusica, { once: true });
-document.addEventListener("touchstart", iniciarMusica, { once: true });
-document.addEventListener("scroll", iniciarMusica, { once: true });
+<script>
+  const bgMusic = document.getElementById("bg-music");
+  let musicaIniciada = false;
+
+  async function iniciarMusica() {
+    if (musicaIniciada) return;
+    try {
+      bgMusic.volume = 1;
+      bgMusic.muted = false;
+      await bgMusic.play();
+      musicaIniciada = true;
+    } catch (e) {
+      console.log("iPhone bloqueó la reproducción automática:", e);
+    }
+  }
+
+  document.addEventListener("touchend", iniciarMusica, { once: true });
+  document.addEventListener("click", iniciarMusica, { once: true });
 </script>
 
 </body>
 </html>
 
-<script>
-document.addEventListener("click", function() {
-  const audio = document.getElementById("bg-music");
-  audio.play();
-}, { once: true });
-</script>
 
 
 </html>
